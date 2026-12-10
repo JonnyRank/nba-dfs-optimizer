@@ -16,7 +16,7 @@ from typing import Callable, Dict, List, Optional, Set
 import pandas as pd
 
 from . import records
-from .config import Config, ROSTER_SLOTS, SLATE_TYPES
+from .config import ROSTER_SLOTS, SLATE_TYPES, Config
 from .utils import parse_dk_entries
 
 # Share of a file's DK player IDs that must be found in the reference set

@@ -14,10 +14,9 @@ import numpy as np
 import pandas as pd
 import pulp
 
-from .config import Config, ROSTER_SLOTS
+from .config import ROSTER_SLOTS, Config
 from .overrides import apply_override_list
 from .utils import get_latest_file, merge_player_pool, parse_dk_entries
-
 
 # --- DATA LOADING ---
 
@@ -548,6 +547,7 @@ def run(
 
 def main():
     from dataclasses import replace
+
     from .config import load_config_from_env
 
     parser = argparse.ArgumentParser(description="NBA DFS Optimization Engine (Parallel)")

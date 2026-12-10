@@ -6,13 +6,17 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import pytest
+from conftest import OPENING_NIGHT_DIR, make_twin
 
 from nba_optimizer.config import Config
 from nba_optimizer.records import read_json
-from nba_optimizer.slate import build_slate, load_or_write_slate, lock_for_time, team_game_lock
+from nba_optimizer.slate import (
+    build_slate,
+    load_or_write_slate,
+    lock_for_time,
+    team_game_lock,
+)
 from nba_optimizer.utils import parse_dk_entries
-
-from conftest import OPENING_NIGHT_DIR, make_twin
 
 PRE_L0 = os.path.join(OPENING_NIGHT_DIR, "Pre-L0-DKEntries.csv")
 CT = ZoneInfo("America/Chicago")
@@ -80,6 +84,7 @@ def test_first_run_needs_prelock_file(tmp_path):
 def test_find_slate_dir_prefers_finished_slate_over_unlocked_one(tmp_path):
     """Next morning, after tonight's pre-lock run made its folder, finalize still finds last night's."""
     import json
+
     from nba_optimizer.slate import find_slate_dir
 
     def make(slate_id, starts):

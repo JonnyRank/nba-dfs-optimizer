@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from .config import SLATE_TYPES, Config  # noqa: F401  (SLATE_TYPES re-exported)
+from .inputs import MATCH_MIN, id_match, player_ids
 from .records import (
     SCHEMA_VERSION,
     read_json,
@@ -17,7 +18,6 @@ from .records import (
     snapshot_input,
     write_json_atomic,
 )
-from .inputs import MATCH_MIN, id_match, player_ids
 from .utils import parse_dk_entries
 
 ET = ZoneInfo("America/New_York")

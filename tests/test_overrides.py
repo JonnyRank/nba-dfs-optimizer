@@ -7,8 +7,8 @@ from datetime import datetime
 import pandas as pd
 import pytest
 
-from nba_optimizer import records, ranker
-from nba_optimizer.config import Config, ROSTER_SLOTS
+from nba_optimizer import ranker, records
+from nba_optimizer.config import ROSTER_SLOTS, Config
 from nba_optimizer.overrides import parse_assignment, resolve_overrides, resolve_player
 from nba_optimizer.utils import merge_player_pool, parse_dk_entries
 

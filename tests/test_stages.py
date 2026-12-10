@@ -16,12 +16,11 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 import pytest
+from conftest import make_twin
 
 from nba_optimizer import cli, engine, orchestrator, records
-from nba_optimizer.config import Config, ROSTER_SLOTS
+from nba_optimizer.config import ROSTER_SLOTS, Config
 from nba_optimizer.settings import latest_record, resolve_settings
-
-from conftest import make_twin
 
 NIGHT_DIR = os.path.join(os.path.dirname(__file__), "fixtures", "2026-10-20")
 RANKED_FIXTURE = os.path.join(NIGHT_DIR, "ranked-lineups-2026-10-20_135723.csv")

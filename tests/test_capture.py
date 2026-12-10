@@ -13,13 +13,12 @@ from datetime import datetime
 
 import pandas as pd
 import pytest
+from conftest import make_twin, set_mtime
 
 from nba_optimizer import capture, records
 from nba_optimizer import config as config_mod
 from nba_optimizer.config import Config
 from nba_optimizer.slate import load_or_write_slate
-
-from conftest import make_twin, set_mtime
 
 SLATE_ID = "2026-10-20_classic_main"
 NEXT_MORNING = datetime.fromisoformat("2026-10-21T09:00:00-05:00")

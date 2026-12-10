@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from . import records
-from .config import Config, ROSTER_SLOTS
+from .config import ROSTER_SLOTS, Config
 from .overrides import apply_override_list
 from .utils import get_latest_file, merge_player_pool, parse_dk_entries
 

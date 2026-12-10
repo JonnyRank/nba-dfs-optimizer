@@ -19,7 +19,7 @@ from typing import Dict, List, Optional
 import pandas as pd
 
 from . import records
-from .config import Config, ROSTER_SLOTS, STANDARD_EXPORT_PREFIX
+from .config import ROSTER_SLOTS, STANDARD_EXPORT_PREFIX, Config
 from .inputs import MATCH_MIN, id_match, player_ids, projs_dir_for
 from .slate import (
     PRE_L0_ENTRIES,
