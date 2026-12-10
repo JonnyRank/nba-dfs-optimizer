@@ -4,7 +4,11 @@
 Generates, ranks and exports NBA lineups for DraftKings: an LP engine (PuLP + HiGHS) builds a lineup pool, the ranker scores it, assemble picks entries under exposure caps, and export writes the upload CSV. It also captures each night's slate (inputs, run records, entry sets) for later analysis. Runs locally on Windows (CLI or the Gooey GUI).
 
 ## Status
-- R-1 (repo standardization) in progress on `chore/R-1-repo-standardization`: uv, Python 3.14, ruff, CI, shared files from nba-dfs-devkit.
+- R-1 done.
+  - uv (`.venv`, `uv.lock`) and Python 3.14.
+  - ruff + pytest CI.
+  - Shared Claude config comes from nba-dfs-devkit; don't edit shared files here.
+  - Status lives in `plans/README.md`.
 - Shipped: O-0 nightly capture, O-13 stage control, O-14 uniqueness at assemble, O-15 alternate slates (feature notes: [docs/STATUS-HISTORY.md](docs/STATUS-HISTORY.md)).
 - Status table: [plans/README.md](plans/README.md). Ideas scratchpad: `BACKLOG.md`.
 

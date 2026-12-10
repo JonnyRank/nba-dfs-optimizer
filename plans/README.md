@@ -14,7 +14,7 @@ This file is the repo's only status table (R-1 §3.12). Specs live in `Dev\specs
 | O-13 | Stage control | DONE ✓ |
 | O-14 | Uniqueness at assemble | DONE ✓ |
 | O-15 | Alternate slates | DONE ✓ |
-| R-1 | Repo standardization (uv, Python 3.14, ruff, CI, nba-dfs-devkit) | IN PROGRESS |
+| R-1 | Repo standardization (uv, Python 3.14, ruff, CI, nba-dfs-devkit) | DONE ✓ |
 
 ## Improve-skill plans: execution order & status
 
