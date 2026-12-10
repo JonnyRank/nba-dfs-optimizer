@@ -73,3 +73,11 @@ def test_deleted_shared_file_fails(tmp_path):
     result = _check(tmp_path)
     assert result.returncode == 1
     assert "shared file missing: .claude/hooks/session-start.sh" in result.stdout
+
+
+def test_gitignore_without_shared_block_fails(tmp_path):
+    _copy_shared(tmp_path)
+    (tmp_path / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
+    result = _check(tmp_path)
+    assert result.returncode == 1
+    assert "shared block missing from .gitignore" in result.stdout

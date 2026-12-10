@@ -36,6 +36,15 @@ dev = [
     "pytest==9.1.1",
     "ruff==0.15.18",
 ]
+# Same pins as the `gui` extra, Windows only, and installed by default: a plain
+# `uv sync` on Jonny's PC keeps the GUI, while Linux CI and cloud skip it.
+gui = [
+    "Gooey==1.0.8.1; sys_platform == 'win32'",
+    "wxPython==4.2.5; sys_platform == 'win32'",
+]
+
+[tool.uv]
+default-groups = ["dev", "gui"]
 
 [tool.ruff]
 target-version = "py313"

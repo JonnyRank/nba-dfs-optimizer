@@ -9,7 +9,7 @@ Generates, ranks and exports NBA lineups for DraftKings: an LP engine (PuLP + Hi
 - Status table: [plans/README.md](plans/README.md). Ideas scratchpad: `BACKLOG.md`.
 
 ## Commands
-- `uv sync --extra gui` (Jonny's PC) / `uv sync` (headless, cloud, CI) — install into `.venv` from `uv.lock`.
+- `uv sync` — install into `.venv` from `uv.lock` (dev tools always; the GUI on Windows only, via the default `gui` group).
 - `uv run pytest -q` · `uv run ruff check .`
 - Entry points (`[project.scripts]`): `nba-dfs-optimizer` (full run, `--from/--to` stages, `--late_swap`), `nba-dfs-optimizer-gui`, `nba-dfs-capture finalize|record`. Jonny runs them bare in VS Code's terminal with `.venv` activated.
 - Examples: `nba-dfs-optimizer --from rank -pw 0.7 -gw 0.3` (re-rank tonight's pool); `nba-dfs-optimizer --from assemble --max "Dylan Harper=80"`.
@@ -35,6 +35,7 @@ Keep responsibilities in those modules; don't move export, ranking or report log
 - ruff: defaults + import sorting; anything it can't auto-fix gets `# noqa: <code>`, never a blanket ignore.
 - Modules over ~600 lines (`capture.py`, `engine.py`) are split when they're next changed for a feature, not before.
 - Local shell is Windows PowerShell: use PowerShell syntax for commands Jonny runs.
+- Two tests assume US Central local time (CI pins `TZ`); see [TESTING](docs/codebase/TESTING.md).
 
 ## Rules and pitfalls
 - No data files committed (DK/Stok CSVs, outputs, `.env`); test fixtures are the exception.
@@ -45,7 +46,7 @@ Keep responsibilities in those modules; don't move export, ranking or report log
 - Doc refreshes ignore `scripts/run_optimizer_pysimplegui.py`; `deprecated/` is excluded from ruff.
 
 ## Cloud sessions
-- The shared `SessionStart` hook installs a current uv and runs `uv sync` (Python 3.14, or 3.13 if 3.14 can't be downloaded). The GUI extra isn't installed there.
+- The shared `SessionStart` hook installs a current uv and runs `uv sync` (Python 3.14, or 3.13 if 3.14 can't be downloaded). The GUI isn't installed there (Windows-only markers).
 - Local-only paths in `.env` don't exist in the cloud: tests use `tests/fixtures/`.
 
 @.claude/WORKFLOW.md

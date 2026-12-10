@@ -20,8 +20,8 @@
 | PuLP | 3.3.0 | Linear programming model formulation | `pyproject.toml` |
 | highspy | 1.15.1 | HiGHS LP solver backend for PuLP | `pyproject.toml` |
 | python-dotenv | 1.2.2 | Load `.env` file for path configuration | `pyproject.toml`, `src/nba_optimizer/config.py` |
-| Gooey | 1.0.8.1 | Desktop GUI wrapper around argparse (optional `gui` extra) | `pyproject.toml`, `scripts/run_optimizer_gui.py` |
-| wxPython | 4.2.5 | GUI toolkit required by Gooey (optional `gui` extra) | `pyproject.toml` |
+| Gooey | 1.0.8.1 | Desktop GUI wrapper around argparse (`gui` extra, and the Windows-only default `gui` group) | `pyproject.toml`, `scripts/run_optimizer_gui.py` |
+| wxPython | 4.2.5 | GUI toolkit required by Gooey (`gui` extra, and the Windows-only default `gui` group) | `pyproject.toml` |
 
 ### 3) Development Toolchain
 
@@ -35,10 +35,10 @@
 ### 4) Key Commands
 
 ```bash
-# Install core + dev tools into .venv
+# Install core + dev tools into .venv (plus the GUI on Windows: default `gui` group, win32-only markers)
 uv sync
 
-# Install with GUI dependencies (requires a display; will fail in headless environments)
+# The `gui` extra is kept too (same pins)
 uv sync --extra gui
 
 # Run full pipeline (CLI)

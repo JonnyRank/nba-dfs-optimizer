@@ -22,6 +22,8 @@ uv run pytest tests/test_engine_constraints.py tests/test_utils.py -q
 uv run ruff check .
 ```
 
+- Timezone: `test_exporter_skips_entry_set_after_last_lock` and `test_effective_settings_block_names_sources` read times as local wall-clock and assume US Central. They fail on a machine set to another timezone; CI pins `TZ=America/Chicago`. Making them timezone-independent is left for a later spec.
+
 ### 2) Test Layout
 
 - Test file placement pattern: `tests/` at the repo root, mirroring the `src/nba_optimizer/` module names (`tests/test_utils.py`, `tests/test_engine_constraints.py`). Small CSV fixtures live in `tests/fixtures/`.

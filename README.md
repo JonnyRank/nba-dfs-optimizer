@@ -31,12 +31,9 @@ The environment lives in `.venv\` and is built from `uv.lock`.
 1. Clone the repository.
 2. Install the project and required dependencies:
    ```bash
-   # Core CLI plus the dev tools (pytest, ruff) — headless / agent environments
    uv sync
-
-   # With GUI support (requires a desktop display)
-   uv sync --extra gui
    ```
+   This installs the core CLI, the dev tools (pytest, ruff) and, on Windows only, the GUI (Gooey, wxPython). Linux CI and cloud sessions skip the GUI automatically. `uv sync --extra gui` also works.
    In VS Code, select `.venv` as the interpreter so new terminals activate it; `nba-dfs-optimizer` and `nba-dfs-capture` then run bare.
    Need a requirements file for another tool? `uv export --no-dev --format requirements-txt`.
 3. Configure your environment:
@@ -50,7 +47,7 @@ The environment lives in `.venv\` and is built from `uv.lock`.
 The GUI is the usual way to run the optimizer. It runs the same pipeline as the CLI, with the same settings.
 
 **Launching**
-- `uv sync --extra gui`, then `nba-dfs-optimizer-gui` or `python scripts\run_optimizer_gui.py`.
+- `uv sync` (on Windows it includes the GUI), then `nba-dfs-optimizer-gui` or `python scripts\run_optimizer_gui.py`.
 - A desktop shortcut that runs `.venv\Scripts\pythonw.exe` on `scripts\run_optimizer_gui.py` opens the GUI without a console window.
 - `.env` is read the same way however the GUI is launched: it is found from the package's location, not the working directory, so no terminal or environment-variable steps are needed.
 
@@ -188,6 +185,8 @@ uv sync
 uv run pytest -q
 uv run ruff check .
 ```
+
+Two tests (`test_exporter_skips_entry_set_after_last_lock`, `test_effective_settings_block_names_sources`) read times as local wall-clock and assume US Central. On a machine set to another timezone they fail; CI sets `TZ=America/Chicago`.
 
 Run a focused subset:
 
