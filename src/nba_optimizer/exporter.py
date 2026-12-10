@@ -8,7 +8,7 @@ import pandas as pd
 
 from . import records
 from .assembler import _player_sets, unique_survivors
-from .config import Config, ROSTER_SLOTS, STANDARD_EXPORT_PREFIX
+from .config import ROSTER_SLOTS, STANDARD_EXPORT_PREFIX, Config
 from .utils import get_latest_file, read_ragged_csv
 
 

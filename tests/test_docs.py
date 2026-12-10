@@ -6,9 +6,9 @@ A new or moved argument fails here until the README table is updated with it.
 import os
 import re
 
-from nba_optimizer import cli
-
 from test_stages import FakeGooeyParser
+
+from nba_optimizer import cli
 
 README = os.path.join(os.path.dirname(__file__), os.pardir, "README.md")
 

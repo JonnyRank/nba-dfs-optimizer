@@ -16,12 +16,11 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 import pytest
+from conftest import make_twin
 
 from nba_optimizer import cli, engine, orchestrator, records
-from nba_optimizer.config import Config, ROSTER_SLOTS
+from nba_optimizer.config import ROSTER_SLOTS, Config
 from nba_optimizer.settings import latest_record, resolve_settings
-
-from conftest import make_twin
 
 NIGHT_DIR = os.path.join(os.path.dirname(__file__), "fixtures", "2026-10-20")
 RANKED_FIXTURE = os.path.join(NIGHT_DIR, "ranked-lineups-2026-10-20_135723.csv")
@@ -238,7 +237,7 @@ def test_override_carry_rule(night, capsys):
 
     with_52 = pd.read_csv(os.path.join(night.slate_dir, record["ranked_file"]))
     tatum = f"Jayson Tatum ({JAYSON_TATUM})"
-    key = lambda df: {tuple(sorted(r[list(ROSTER_SLOTS)])): r["Total_Projection"] for _, r in df.iterrows()}
+    key = lambda df: {tuple(sorted(r[list(ROSTER_SLOTS)])): r["Total_Projection"] for _, r in df.iterrows()}  # noqa: E731
     before, after = key(with_55), key(with_52)
     diffs = {round(before[k] - after[k], 6) for k in before if tatum in k}
     assert diffs == {3.0}

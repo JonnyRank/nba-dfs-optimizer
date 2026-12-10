@@ -3,10 +3,9 @@
 import os
 
 import pandas as pd
+from conftest import OPENING_NIGHT_DIR
 
 from nba_optimizer import records
-
-from conftest import OPENING_NIGHT_DIR
 
 TEMPLATE = os.path.join(OPENING_NIGHT_DIR, "NBA-Projs-Template-26-27-WIP_2026-10-20_21-44-33.csv")
 

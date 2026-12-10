@@ -1,0 +1,9 @@
+# Managed by nba-dfs-devkit — edit there, then run sync.py
+# Store text as LF and check it out as LF, whatever a machine's git settings are.
+* text=auto eol=lf
+# Never convert CSVs: DK and Stok files and test fixtures stay byte-exact, CRLF included.
+*.csv -text
+# Windows scripts keep CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

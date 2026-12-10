@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 from nba_optimizer import engine, late_swapper
-from nba_optimizer.config import Config, ROSTER_SLOTS
+from nba_optimizer.config import ROSTER_SLOTS, Config
 from nba_optimizer.utils import derive_game_key, extract_player_id, is_player_locked
 
 FIXTURES = Path(__file__).parent / "fixtures"

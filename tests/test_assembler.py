@@ -12,7 +12,7 @@ import pytest
 
 from nba_optimizer import assembler
 from nba_optimizer.assembler import AssembleSettings, assemble
-from nba_optimizer.config import Config, ROSTER_SLOTS
+from nba_optimizer.config import ROSTER_SLOTS, Config
 from nba_optimizer.utils import extract_player_id
 
 NIGHT_DIR = os.path.join(os.path.dirname(__file__), "fixtures", "2026-10-20")

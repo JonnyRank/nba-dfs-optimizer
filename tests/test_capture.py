@@ -13,13 +13,12 @@ from datetime import datetime
 
 import pandas as pd
 import pytest
+from conftest import make_twin, set_mtime
 
 from nba_optimizer import capture, records
 from nba_optimizer import config as config_mod
 from nba_optimizer.config import Config
 from nba_optimizer.slate import load_or_write_slate
-
-from conftest import make_twin, set_mtime
 
 SLATE_ID = "2026-10-20_classic_main"
 NEXT_MORNING = datetime.fromisoformat("2026-10-21T09:00:00-05:00")
@@ -275,7 +274,7 @@ def test_standings_from_zip(opening_night, tmp_path, capsys):
                           {"contest-standings-196456024.csv": STANDINGS_CSV})
     # The zip's own name doesn't matter; the CSV inside it does.
     # macOS metadata entries don't count as extra files.
-    renamed = _standings_zip(opening_night / "standings (1).zip",
+    renamed = _standings_zip(opening_night / "standings (1).zip",  # noqa: F841
                              {"contest-standings-196456031.csv": STANDINGS_CSV + b"2,5000000002,x,0,1,\r\n",
                               "__MACOSX/._contest-standings-196456031.csv": b"meta"})
     other = _standings_zip(opening_night / "contest-standings-999999999.zip",

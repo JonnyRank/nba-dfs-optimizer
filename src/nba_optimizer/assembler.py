@@ -19,7 +19,7 @@ import pandas as pd
 import pulp
 
 from . import records
-from .config import Config, ROSTER_SLOTS
+from .config import ROSTER_SLOTS, Config
 from .utils import extract_player_id
 
 ASSEMBLED_PREFIX = "assembled-lineups"

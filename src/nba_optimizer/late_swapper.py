@@ -7,7 +7,7 @@ from typing import List, Optional
 import pandas as pd
 import pulp
 
-from .config import Config, ENTRY_HEADER_COLS, LATE_SWAP_PREFIX, ROSTER_SLOTS
+from .config import ENTRY_HEADER_COLS, LATE_SWAP_PREFIX, ROSTER_SLOTS, Config
 from .utils import (
     derive_game_key,
     extract_player_id,
@@ -385,6 +385,7 @@ def run(cfg: Config, projs_file: Optional[str] = None):
 
 def main():
     from dataclasses import replace
+
     from .config import load_config_from_env
 
     parser = argparse.ArgumentParser(description="NBA DFS Late Swap Tool")

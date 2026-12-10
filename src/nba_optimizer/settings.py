@@ -17,7 +17,13 @@ from . import records
 from .assembler import AssembleSettings, fmt_pct
 from .config import Config
 from .overrides import (
-    CARRY_TOL, current_value, fmt_value, parse_assignment, resolve_overrides, resolve_player, split_list,
+    CARRY_TOL,
+    current_value,
+    fmt_value,
+    parse_assignment,
+    resolve_overrides,
+    resolve_player,
+    split_list,
 )
 
 STAGES = ("generate", "rank", "assemble", "export")

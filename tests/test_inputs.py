@@ -11,11 +11,10 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
+from conftest import OPENING_NIGHT_DIR, make_twin, set_mtime
 
 from nba_optimizer import inputs
 from nba_optimizer.config import Config
-
-from conftest import OPENING_NIGHT_DIR, make_twin, set_mtime
 
 PRE_L0 = os.path.join(OPENING_NIGHT_DIR, "Pre-L0-DKEntries.csv")
 L0_PROJS = os.path.join(OPENING_NIGHT_DIR, "L0-NBA-Projs-2026-10-20_13-55-35.csv")

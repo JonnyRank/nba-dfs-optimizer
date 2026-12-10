@@ -17,7 +17,7 @@
 |-----------|---------------|-------|-----------------|---------------|
 | ~~`ranker.py` imports `engine.load_data()` for player context~~ | Resolved (plan 004) — `ranker.py` now calls `parse_dk_entries` + `merge_player_pool` from `utils.py` directly | — | — | — |
 | Deprecated code in `deprecated/` folder | Legacy late swapper kept for reference | `deprecated/late_swapper_deprecated.py` (12.6KB) | Confusion about which is canonical | Remove or archive outside repo |
-| Legacy `sys.path.insert` script hack | Replaced by package-based imports and `pyproject.toml` entry points | `pyproject.toml`, `scripts/run_optimizer.py`, `scripts/run_optimizer_gui.py` | Resolved | Keep execution standardized via `pip install -e .` and console scripts |
+| Legacy `sys.path.insert` script hack | Replaced by package-based imports and `pyproject.toml` entry points | `pyproject.toml`, `scripts/run_optimizer.py`, `scripts/run_optimizer_gui.py` | Resolved | Keep execution standardized via `uv sync` and console scripts |
 
 ### 3) Security Concerns
 

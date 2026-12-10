@@ -22,21 +22,20 @@ The project follows a modular pipeline orchestrated by the `nba-dfs-optimizer` c
 ## Installation
 
 ### Prerequisites
-- Python 3.x
+- [uv](https://docs.astral.sh/uv/). It installs the pinned Python (`.python-version`, 3.14) if it's missing.
 - HiGHS solver (installed automatically via the `highspy` dependency)
 
 ### Setup
-Use `pip install -e .` as the standard install path. `requirements.txt` is kept only as a compatibility mirror for tools that still expect that file format.
+The environment lives in `.venv\` and is built from `uv.lock`.
 
 1. Clone the repository.
 2. Install the project and required dependencies:
    ```bash
-   # Core CLI (recommended for headless / agent environments)
-   pip install -e .
-
-   # With GUI support (requires a desktop display)
-   pip install -e .[gui]
+   uv sync
    ```
+   This installs the core CLI, the dev tools (pytest, ruff) and, on Windows only, the GUI (Gooey, wxPython). Linux CI and cloud sessions skip the GUI automatically. `uv sync --extra gui` also works.
+   In VS Code, select `.venv` as the interpreter so new terminals activate it; `nba-dfs-optimizer` and `nba-dfs-capture` then run bare.
+   Need a requirements file for another tool? `uv export --no-dev --format requirements-txt`.
 3. Configure your environment:
    - Copy `.env.example` to `.env`.
    - Update the paths in `.env` to match your local directory structure.
@@ -48,8 +47,8 @@ Use `pip install -e .` as the standard install path. `requirements.txt` is kept 
 The GUI is the usual way to run the optimizer. It runs the same pipeline as the CLI, with the same settings.
 
 **Launching**
-- `pip install -e .[gui]`, then `nba-dfs-optimizer-gui` or `python scripts\run_optimizer_gui.py`.
-- A desktop shortcut that runs the venv's `pythonw.exe` on `scripts\run_optimizer_gui.py` opens the GUI without a console window.
+- `uv sync` (on Windows it includes the GUI), then `nba-dfs-optimizer-gui` or `python scripts\run_optimizer_gui.py`.
+- A desktop shortcut that runs `.venv\Scripts\pythonw.exe` on `scripts\run_optimizer_gui.py` opens the GUI without a console window.
 - `.env` is read the same way however the GUI is launched: it is found from the package's location, not the working directory, so no terminal or environment-variable steps are needed.
 
 #### Settings
@@ -117,7 +116,7 @@ Outputs land in the slate folder (`NBA_DATA_ROOT\<date>_classic_<type>`); the up
 For internals see [`docs/codebase/ARCHITECTURE.md`](docs/codebase/ARCHITECTURE.md).
 
 ### The Orchestrator
-The easiest way to run the full pipeline is using the `nba-dfs-optimizer` console command (installed via `pip install -e .`) or `scripts/run_optimizer.py`. This runs the Engine, Ranker, Exporter, and Exposure Report sequentially.
+The easiest way to run the full pipeline is using the `nba-dfs-optimizer` console command (installed by `uv sync`) or `scripts/run_optimizer.py`. This runs the Engine, Ranker, Exporter, and Exposure Report sequentially.
 
 When run through the orchestrator, each stage passes its output file path directly to the next stage. This means a stale output from a previous failed run cannot be silently picked up between stages. Each individual stage (`ranker.py`, `exporter.py`, `exposure_report.py`) still supports standalone invocation via `python -m nba_optimizer.<module>`, in which case it falls back to resolving the most recent matching file from disk.
 
@@ -182,14 +181,17 @@ substitute for manual verification against real DraftKings exports.
 Install the dev dependencies and run the suite:
 
 ```bash
-pip install -e .[dev]
-python -m pytest -q
+uv sync
+uv run pytest -q
+uv run ruff check .
 ```
+
+Two tests (`test_exporter_skips_entry_set_after_last_lock`, `test_effective_settings_block_names_sources`) read times as local wall-clock and assume US Central. On a machine set to another timezone they fail; CI sets `TZ=America/Chicago`.
 
 Run a focused subset:
 
 ```bash
-python -m pytest tests/test_engine_constraints.py tests/test_utils.py -q
+uv run pytest tests/test_engine_constraints.py tests/test_utils.py -q
 ```
 
 The suite also covers late-swap lock handling and enforced minimum games
@@ -203,6 +205,9 @@ The suite also covers late-swap lock handling and enforced minimum games
   engine, ranker, and late swapper. The engine and ranker merge the player pool with an inner
   join; the late swapper uses a left join and derives the matchup `Game` column itself.
 - **Claude Code on the web.** A `SessionStart` hook (`.claude/hooks/session-start.sh`, wired in
-  `.claude/settings.json`) bootstraps a `.venv` and installs `pip install -e .[dev]` for remote
-  cloud sessions. It runs only when `CLAUDE_CODE_REMOTE=true` and is a no-op on local machines,
-  so local development is unaffected.
+  `.claude/settings.json`) installs a current uv and runs `uv sync` for remote cloud sessions.
+  It runs only when `CLAUDE_CODE_REMOTE=true` and is a no-op on local machines.
+- **Shared files.** `.claude/`, the CI and reviewer workflows, the PR template and the git config
+  files listed in `.shared-manifest.json` come from
+  [nba-dfs-devkit](https://github.com/JonnyRank/nba-dfs-devkit). Edit them there and run
+  `sync.py`; CI fails if a copy here is edited by hand.

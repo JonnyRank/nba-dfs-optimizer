@@ -1,0 +1,68 @@
+# Managed by nba-dfs-devkit — edit there, then run sync.py
+#
+# The build. Kept separate from the reviewer in claude-auto-pr-once.yml: that
+# is an agent that reads code and comments; this proves the suite ran green.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Some optimizer tests read times as local wall-clock, written for Jonny's
+# home timezone. Pin it so they don't depend on the runner (UTC).
+env:
+  TZ: America/Chicago
+
+# Read-only: this job builds and tests, it never writes to the repo.
+permissions:
+  contents: read
+
+# A new push supersedes the run in flight for the same branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: ruff + pytest (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      # Report both interpreters, not just the first to fail.
+      fail-fast: false
+      matrix:
+        # 3.14 is the local pin in `.python-version`; 3.13 is the documented
+        # cloud fallback and the floor set by `requires-python`.
+        python-version: ["3.13", "3.14"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        # Pinned to an exact release, not a moving major tag: astral-sh/setup-uv
+        # stopped publishing those after v7, so `@v10` does not resolve.
+        uses: astral-sh/setup-uv@v10.0.1
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install dependencies
+        # --locked fails rather than silently re-resolving: if this fails,
+        # pyproject.toml and uv.lock disagree — run `uv lock` and commit uv.lock.
+        # Installs the `dev` group (pytest, ruff) by default.
+        run: uv sync --locked
+
+      - name: Shared files
+        # Fails with "shared file changed" if a devkit-managed file was edited
+        # here: edit it in nba-dfs-devkit and run sync.py.
+        run: uv run python .claude/check_shared.py
+
+      - name: ruff
+        # To fix: `uv run ruff check . --fix`, then `# noqa: <code>` for the rest.
+        run: uv run ruff check .
+
+      - name: pytest
+        run: uv run pytest -q

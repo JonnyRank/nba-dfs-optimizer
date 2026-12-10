@@ -1,36 +1,52 @@
-@AGENTS.md
+# NBA DFS Optimizer — Project guide
 
-## Claude Code
+## Purpose
+Generates, ranks and exports NBA lineups for DraftKings: an LP engine (PuLP + HiGHS) builds a lineup pool, the ranker scores it, assemble picks entries under exposure caps, and export writes the upload CSV. It also captures each night's slate (inputs, run records, entry sets) for later analysis. Runs locally on Windows (CLI or the Gooey GUI).
 
-### Nightly capture (O-0)
+## Status
+- R-1 (repo standardization) in progress on `chore/R-1-repo-standardization`: uv, Python 3.14, ruff, CI, shared files from nba-dfs-devkit.
+- Shipped: O-0 nightly capture, O-13 stage control, O-14 uniqueness at assemble, O-15 alternate slates (feature notes: [docs/STATUS-HISTORY.md](docs/STATUS-HISTORY.md)).
+- Status table: [plans/README.md](plans/README.md). Ideas scratchpad: `BACKLOG.md`.
 
-Nightly capture (O-0) is in place.
-- **Folders:** each night has a slate folder under `NBA_DATA_ROOT` containing `slate.json` (locks and games), copies of the inputs, a run-record JSON next to each ranked CSV, and entry sets L0…Ln.
-- **Commands:** `nba-dfs-capture finalize` searches the night's downloads and projections, assigns them to locks by modified time, checks them against the final DKEntries, and writes `slate-entries.csv`. `record` pins a file by hand.
-- **Engine:** it's seeded with `--seed`.
-- **Backfill:** 2026-10-20 has been backfilled.
+## Commands
+- `uv sync` — install into `.venv` from `uv.lock` (dev tools always; the GUI on Windows only, via the default `gui` group).
+- `uv run pytest -q` · `uv run ruff check .`
+- Entry points (`[project.scripts]`): `nba-dfs-optimizer` (full run, `--from/--to` stages, `--late_swap`), `nba-dfs-optimizer-gui`, `nba-dfs-capture finalize|record`. Jonny runs them bare in VS Code's terminal with `.venv` activated.
+- Examples: `nba-dfs-optimizer --from rank -pw 0.7 -gw 0.3` (re-rank tonight's pool); `nba-dfs-optimizer --from assemble --max "Dylan Harper=80"`.
+- Each package module also has a `main()` (`python -m nba_optimizer.<module>`).
 
-### Stage control (O-13)
+## Architecture
+A sequential, file-based pipeline. `cli.py` → `orchestrator.py` passes each stage's output path to the next:
+1. `engine.py` generates the pool → `ranker.py` ranks it → `assembler.py` picks entries (`-u/--min_unique`, exposure caps) → `exporter.py` writes the DK upload → `exposure_report.py` prints exposures.
+2. `late_swapper.py` is the separate late-swap path.
+3. Nightly capture (O-0): `slate.py` (`slate.json`, lock numbering), `records.py` (run records, entry sets), `capture.py` (`nba-dfs-capture`).
+4. Stage control (O-13): `overrides.py` (`--proj/--own`), `settings.py` (`--from/--to`, inherited settings). `cli.add_pipeline_args` is shared by the CLI and GUI.
+5. Alternate slates (O-15): `inputs.py` picks projections (`--slate-type`) and DKEntries, with ID checks before anything is written.
+6. `utils.py` holds the shared player-pool loader (`parse_dk_entries`, `merge_player_pool`) and file helpers.
 
-- `nba-dfs-optimizer --from {rank,assemble,export} [--to …]` reruns part of the pipeline on tonight's slate folder.
-- Settings carry forward. Typed overrides last until the export changes that player. Clear them with `--clear-overrides`, `--clear-caps` or `--reset-settings`.
-- `--proj/--own` overrides; assemble is a rank-sum ILP with `--max/--min/--max-all`, writing `assembled-lineups-*.csv/.json`.
-- Export takes the assembly and its entry set records `assembly_id`.
-- The Gooey GUI shares the same argument definitions.
-- On a finished slate, `--from rank` uses the parent run's projections and a full run uses the folder's newest L0 copy; `--no-slate-folder` keeps an experiment out of the night's capture.
+Keep responsibilities in those modules; don't move export, ranking or report logic into the engine. Details: [ARCHITECTURE](docs/codebase/ARCHITECTURE.md) · [STRUCTURE](docs/codebase/STRUCTURE.md) · [STACK](docs/codebase/STACK.md) · [CONVENTIONS](docs/codebase/CONVENTIONS.md) · [TESTING](docs/codebase/TESTING.md) · [INTEGRATIONS](docs/codebase/INTEGRATIONS.md) · [CONCERNS](docs/codebase/CONCERNS.md).
 
-### Uniqueness at assemble (O-14)
+## Conventions
+- `src/` layout; entry points are declared in `[project.scripts]`.
+- Tests mirror module names (`tests/test_<module>.py`); fixtures in `tests/fixtures/` (CSVs are kept byte-exact by `.gitattributes`). New tests must be transparent and tied to real optimizer behavior, not coverage padding.
+- Progress and errors are `print()`-based unless a spec introduces logging.
+- Inside `src/nba_optimizer/`, relative imports (`from . import config`); `scripts/` import the installed package.
+- Naming: `snake_case` files and functions, `UPPER_SNAKE_CASE` constants, `df_` prefix for DataFrames, `_dict`/`_map` suffix for lookups.
+- ruff: defaults + import sorting; anything it can't auto-fix gets `# noqa: <code>`, never a blanket ignore.
+- Modules over ~600 lines (`capture.py`, `engine.py`) are split when they're next changed for a feature, not before.
+- Local shell is Windows PowerShell: use PowerShell syntax for commands Jonny runs.
+- Two tests assume US Central local time (CI pins `TZ`); see [TESTING](docs/codebase/TESTING.md).
 
-- The engine writes every generated lineup. `-u/--min_unique` is applied at assemble by walking the ranked pool: of two lineups sharing more than 8−u players, the better-ranked stays. The O-13 caps ILP then picks from the survivors; with no caps it takes the top N without a solver.
-- The solver has a 10 s limit and reports `proven_optimal`. `-u` carries forward like the caps; the GUI box is pre-filled with 1.
+## Rules and pitfalls
+- No data files committed (DK/Stok CSVs, outputs, `.env`); test fixtures are the exception.
+- Orchestrated runs hand off explicit paths; standalone `python -m nba_optimizer.<module>` falls back to the latest file on disk, so stale outputs from a failed run can be picked up there.
+- Player-pool loading is one path (`utils.parse_dk_entries` / `merge_player_pool`): engine and ranker merge `how="inner"`, late_swapper `how="left"` with `derive_game_key`. If you change parsing, confirm both modes.
+- `engine.py` and `late_swapper.py` are the riskiest files (large, partly tested). `min_unique` is applied in `assembler.py`, not the engine.
+- `exporter.py` and `exposure_report.py` are mostly untested: verify against real CSVs.
+- Doc refreshes ignore `scripts/run_optimizer_pysimplegui.py`; `deprecated/` is excluded from ruff.
 
-### Alternate slates (O-15)
-- `--slate-type` picks the projections folder (`NBA_PROJS_DIR` for main, `<NBA_PROJS_DIR>-<type>` or `NBA_PROJS_DIR_<TYPE>` otherwise); the newest file by name timestamp is used, and files named for another type are skipped.
-- `--entries` (GUI file chooser) defaults to the newest `DKEntries*.csv` download from the last 24 h matching those projections. DKEntries↔projections and DKEntries↔slate-folder ID checks run before anything is written.
-- `nba-dfs-capture finalize` with no arguments finalizes every slate of the night.
+## Cloud sessions
+- The shared `SessionStart` hook installs a current uv and runs `uv sync` (Python 3.14, or 3.13 if 3.14 can't be downloaded). The GUI isn't installed there (Windows-only markers).
+- Local-only paths in `.env` don't exist in the cloud: tests use `tests/fixtures/`.
 
-### Cloud sessions (Claude Code on the web)
-
-- A `SessionStart` hook (`.claude/hooks/session-start.sh`, matcher `startup|resume`) runs only when `CLAUDE_CODE_REMOTE=true` and is a no-op locally.
-- In a cloud session it creates `.venv/`, runs `pip install -e .[dev]`, and prepends `.venv/bin` to `PATH`, so `python` and `pytest` are ready without a manual install.
-- Local development targets Windows/PowerShell (see `AGENTS.md`); the hook and `.venv/bin` paths are POSIX-only and apply to remote sessions.
+@.claude/WORKFLOW.md

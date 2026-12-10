@@ -5,6 +5,8 @@ argument-hint: 'Optional focus area, for example: architecture only, commands an
 user-invocable: true
 ---
 
+<!-- Managed by nba-dfs-devkit — edit there, then run sync.py -->
+
 # Codebase Doc Refresh
 
 Update the existing files under `docs/codebase/` after repository changes.
@@ -27,17 +29,13 @@ Do not use this skill for:
 - normal feature work that does not affect documentation
 - speculative roadmap updates that are not reflected in the repo or confirmed by the user
 
-## Repo-Specific Rules
+## Rules
 
 - Treat `docs/codebase/` as the source of truth for AI-facing repo docs.
 - Prefer updating only the affected docs instead of rewriting all seven files.
 - Link to existing repo docs rather than duplicating them in other customization files.
-- Ignore `GEMINI.md` and `scripts/run_optimizer_pysimplegui.py` unless the user explicitly asks to include them.
-- Preserve confirmed user context already captured in `docs/codebase/CONCERNS.md`, especially:
-  - Gooey replaced Streamlit for now
-  - SQLite historical data is still planned but blocked by a separate architecture decision
-  - the Excel loader is intentionally deferred until the user brings it back up
-  - testing guidance should stay transparent and domain-relevant rather than coverage-driven
+- Follow any doc-refresh notes in the repo's `CLAUDE.md` (files to ignore, invariants to re-check).
+- Preserve confirmed user context already captured in `docs/codebase/CONCERNS.md`: deferred work, resolved decisions, and the stance that testing guidance stays transparent and domain-relevant rather than coverage-driven.
 
 ## Output Contract
 
@@ -45,7 +43,7 @@ Before finishing:
 1. Update only the `docs/codebase/*.md` files affected by the change.
 2. Keep every non-trivial claim tied to code, config, git history, or explicit user confirmation.
 3. Use `[TODO]` for unknowns and `[ASK USER]` only when intent is genuinely unresolved.
-4. Keep the docs aligned with `AGENTS.md` instead of contradicting it.
+4. Keep the docs aligned with `CLAUDE.md` instead of contradicting it.
 5. Summarize which docs changed and why.
 
 ## Procedure
@@ -59,10 +57,9 @@ Start by identifying what changed:
 - read the corresponding code/config files that justify the update
 
 For broad refactors, also check:
-- `AGENTS.md`
+- `CLAUDE.md`
 - `README.md`
-- `scripts/run_optimizer.py`
-- `src/nba_optimizer/config.py`
+- the entry points in `pyproject.toml` `[project.scripts]` and the config module they read
 
 ### 2. Map Change Type To Docs
 
@@ -86,11 +83,9 @@ Use this routing table:
 ### 4. Validate Against The Repo
 
 Check that updated docs still match the codebase:
-- internal package imports should use relative imports
-- scripts can use absolute imports from `src.nba_optimizer`
-- the main pipeline remains `engine -> ranker -> exporter -> exposure_report`
-- late swap remains a separate path through `late_swapper.py`
-- verification guidance should not promise a formal automated test suite unless one actually exists
+- the conventions and pitfalls in `CLAUDE.md` still hold (imports, module boundaries, pipeline order)
+- commands match `pyproject.toml` and `uv run` usage
+- verification guidance describes the test suite that actually exists
 
 ### 5. Report Clearly
 

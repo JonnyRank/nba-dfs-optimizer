@@ -1,0 +1,3 @@
+# Mechanical commits hidden from git blame (git config blame.ignoreRevsFile .git-blame-ignore-revs).
+# R-1: ruff auto-fix (import sorting, unused import)
+3f40154c1b71f6bd492e667cc33b565423553261
