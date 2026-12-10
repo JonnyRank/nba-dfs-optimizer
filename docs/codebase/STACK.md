@@ -22,6 +22,7 @@
 | python-dotenv | 1.2.2 | Load `.env` file for path configuration | `pyproject.toml`, `src/nba_optimizer/config.py` |
 | Gooey | 1.0.8.1 | Desktop GUI wrapper around argparse (`gui` extra, and the Windows-only default `gui` group) | `pyproject.toml`, `scripts/run_optimizer_gui.py` |
 | wxPython | 4.2.5 | GUI toolkit required by Gooey (`gui` extra, and the Windows-only default `gui` group) | `pyproject.toml` |
+| six | 1.17.0 | Imported by Gooey but not declared by it; pinned next to Gooey so the GUI starts (`tests/test_gui_deps.py`) | `pyproject.toml` |
 
 ### 3) Development Toolchain
 
