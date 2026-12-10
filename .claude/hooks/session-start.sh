@@ -3,21 +3,21 @@
 # SessionStart hook: bootstrap the Python env for Claude Code cloud sessions.
 #
 # Cloud network facts this script is built around (verified 2026-07):
-#   - PyPI (pypi.org / files.pythonhosted.org) is always reachable â€” the
+#   - PyPI (pypi.org / files.pythonhosted.org) is always reachable — the
 #     reliable way to install/update uv. `uv self update` is not: cloud
 #     sessions route all GitHub traffic through a proxy that 403s every
 #     GitHub path outside the session's bound repos, at every network
 #     access level. (uv misreports that 403 as "rate limit exceeded".)
 #   - uv downloads managed CPython from releases.astral.sh, falling back to
 #     GitHub releases (always 403, see above). The CDN is reachable only in
-#     environments whose Custom network allowlist includes `*.astral.sh` â€”
+#     environments whose Custom network allowlist includes `*.astral.sh` —
 #     there the pinned interpreter installs in seconds. Everywhere else,
 #     fall back to the image's system Python and export UV_PYTHON so later
 #     `uv run` calls don't retry the blocked download of the
 #     .python-version pin. Both paths are healthy end states.
 set -uo pipefail
 
-# Only run in remote (cloud) environments â€” never touch a developer's machine.
+# Only run in remote (cloud) environments — never touch a developer's machine.
 if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ]; then
   exit 0
 fi

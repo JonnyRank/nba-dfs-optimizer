@@ -67,7 +67,9 @@ def check(root: Path) -> list[str]:
     problems = []
     for rel, expected in sorted(manifest["files"].items()):
         actual = file_digest(root, rel)
-        if actual is None:
+        if actual is None and rel == GITIGNORE and (root / rel).is_file():
+            problems.append(f"shared block missing from {rel}: restore it by running sync.py from nba-dfs-devkit")
+        elif actual is None:
             problems.append(f"shared file missing: {rel}: restore it by running sync.py from nba-dfs-devkit")
         elif actual != expected:
             problems.append(f"shared file changed: {rel}: {FIX}")

@@ -1,10 +1,10 @@
 {
-  "devkit_commit": "41e0543883225c560d97828298ce0843199db6c2",
+  "devkit_commit": "463e1f5feeb1b771d688b93f075f372cbf002457",
   "files": {
     ".claude/WORKFLOW.md": "783c75fc9f31ba662dae19c0cdb736639ffc206bd0fc035ee06c5cdefc95f694",
-    ".claude/check_shared.py": "02480881e459896abe99e846b4523102bb634c7d8db976634f0e9349ca6fe419",
+    ".claude/check_shared.py": "e055acca43b732e8ec71cbc4a1ff2077711ff0a9ff1d2099696a45ab51243bb6",
     ".claude/hooks/pr-review-posture.sh": "d98e24f30b49d28e65e4cdc645ea9f19505f8679415d2446bd5aecb51966bcfb",
-    ".claude/hooks/session-start.sh": "f7ebdf51a76d81cdb58514bf846e907985e3cf9bf6b15df04ad35825d2333029",
+    ".claude/hooks/session-start.sh": "2858039275e4de19c18b511421ca0b65afc1e3fd217937b42b4e0ed74a89027c",
     ".claude/settings.json": "01b20594bb3e4da08ef7ec6c1f6e22c8c7f50ecf0e9f92aa5e9e75b16dc4981e",
     ".claude/skills/acquire-codebase-knowledge/SKILL.md": "bcca581e16ec44ca5e27879fe7ee2d1c138c93af97a0855291c81fe8e2278152",
     ".claude/skills/acquire-codebase-knowledge/assets/templates/ARCHITECTURE.md": "3b7a958d153c037a6fc19e35e7e9792650d747491340d83ba831714b6ca02b6c",
@@ -27,7 +27,7 @@
     ".gitattributes": "8a181eed5d33a21eeb04a6df1381d12c8b47453f88769d4d93058af013482896",
     ".github/pull_request_template.md": "d0ebed5ba1fc7f87e68e01bb59dffa9b6dc50dcd003933fa4aaf830acfd9697d",
     ".github/workflows/ci.yml": "95b2a0d7f1a540836c46b58bef4ba2c5d51a2caa1b3fb576622a4243595379a9",
-    ".github/workflows/claude-auto-pr-once.yml": "9f2c634af6e5279026c8c3f656413b46211f82e14b5619c5484f026e0e464306",
+    ".github/workflows/claude-auto-pr-once.yml": "0f2380e5a439045d48433d87b33e7f6d083aa8f0e728aed846b179f371250364",
     ".gitignore": "79829e489b3a6d306c44385557f58f70b5354f2c8a863b1b82f522d3bf07b209",
     ".worktreeinclude": "9739f797b0ea79ef4d1420e9b61d2c88d84d78b103da75e13f1ebb275cd3f753"
   }
