@@ -1,5 +1,7 @@
 # NBA DFS Optimizer Backlog
 
+> Ideas scratchpad. Statuses here aren't maintained: what's planned, in progress or done lives in [plans/README.md](plans/README.md); specs that span repos go in the Project backlog (B-series).
+
 ## Active Tasks
 
 ### [Design] Flexible File Parsing for Exposure Report

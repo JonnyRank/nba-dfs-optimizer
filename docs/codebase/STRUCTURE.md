@@ -19,7 +19,7 @@
 - **Main runtime entry:** `nba-dfs-optimizer` console script (`nba_optimizer.cli:main`) with `scripts/run_optimizer.py` as a thin wrapper
 - **Capture entry:** `nba-dfs-capture` console script (`nba_optimizer.capture:main`) with `finalize` and `record` subcommands
 - **GUI entry:** `nba-dfs-optimizer-gui` console script (`nba_optimizer.gui:main`) with `scripts/run_optimizer_gui.py` as a thin wrapper
-- **How entry is selected:** User runs console scripts after `pip install -e .`, or runs wrapper scripts directly.
+- **How entry is selected:** User runs console scripts after `uv sync` (from the activated `.venv`), or runs wrapper scripts directly.
 - **Standalone modules:** Each module in `src/nba_optimizer/` (`engine.py`, `ranker.py`, `exporter.py`, `exposure_report.py`, `late_swapper.py`) has its own `main()` with `argparse` and can be run independently.
 
 ### 3) Module Boundaries

@@ -4,19 +4,22 @@
 
 ### 1) Test Stack and Commands
 
-- Primary test framework: `pytest` (dev-only, via `pip install -e .[dev]`)
+- Primary test framework: `pytest` (dev-only, in the `dev` dependency group that `uv sync` installs)
 - Assertion/mocking tools: plain `pytest` asserts; no mocking framework
 - Commands:
 
 ```bash
-# Install core + dev dependencies
-pip install -e .[dev]
+# Install core + dev dependencies into .venv
+uv sync
 
 # Run the full suite
-python -m pytest -q
+uv run pytest -q
 
 # Run a focused subset (utility helpers + engine constraints)
-python -m pytest tests/test_engine_constraints.py tests/test_utils.py -q
+uv run pytest tests/test_engine_constraints.py tests/test_utils.py -q
+
+# Lint (CI runs this too)
+uv run ruff check .
 ```
 
 ### 2) Test Layout

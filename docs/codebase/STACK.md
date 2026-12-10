@@ -6,41 +6,40 @@
 
 | Area | Value | Evidence |
 |------|-------|----------|
-| Primary language | Python 3.x | `requirements.txt`, all source files |
-| Runtime + version | CPython >=3.10 | `pyproject.toml:requires-python` |
-| Package manager | pip | `requirements.txt` |
+| Primary language | Python 3.14 (`.python-version`) | all source files |
+| Runtime + version | CPython 3.14 locally and in CI; >=3.13 supported (cloud fallback, CI) | `.python-version`, `pyproject.toml:requires-python` |
+| Package manager | uv (`.venv`, `uv.lock`) | `uv.lock`, `pyproject.toml` |
 | Module/build system | Standard `src/` layout with `__init__.py` packages | `src/nba_optimizer/__init__.py` |
 
 ### 2) Production Frameworks and Dependencies
 
 | Dependency | Version | Role in system | Evidence |
 |------------|---------|----------------|----------|
-| pandas | 3.0.1 | DataFrame manipulation for player data, lineups, CSV I/O | `requirements.txt` |
-| numpy | 2.4.2 | Random projection simulation, geometric mean calculations | `requirements.txt` |
-| PuLP | 3.3.0 | Linear programming model formulation | `requirements.txt` |
-| highspy | 1.12.0 | HiGHS LP solver backend for PuLP | `requirements.txt` |
-| python-dotenv | 1.2.2 | Load `.env` file for path configuration | `requirements.txt`, `src/nba_optimizer/config.py` |
-| Gooey | 1.0.8.1 | Desktop GUI wrapper around argparse (optional `gui` extra) | `pyproject.toml`, `requirements-gui.txt`, `scripts/run_optimizer_gui.py` |
-| wxPython | 4.2.5 | GUI toolkit required by Gooey (optional `gui` extra) | `pyproject.toml`, `requirements-gui.txt` |
+| pandas | 3.0.1 | DataFrame manipulation for player data, lineups, CSV I/O | `pyproject.toml` |
+| numpy | 2.4.2 | Random projection simulation, geometric mean calculations | `pyproject.toml` |
+| PuLP | 3.3.0 | Linear programming model formulation | `pyproject.toml` |
+| highspy | 1.15.1 | HiGHS LP solver backend for PuLP | `pyproject.toml` |
+| python-dotenv | 1.2.2 | Load `.env` file for path configuration | `pyproject.toml`, `src/nba_optimizer/config.py` |
+| Gooey | 1.0.8.1 | Desktop GUI wrapper around argparse (optional `gui` extra) | `pyproject.toml`, `scripts/run_optimizer_gui.py` |
+| wxPython | 4.2.5 | GUI toolkit required by Gooey (optional `gui` extra) | `pyproject.toml` |
 
 ### 3) Development Toolchain
 
 | Tool | Purpose | Evidence |
 |------|---------|----------|
-| pytest | Dev-only test runner for `tests/` (deterministic baseline suite) | `pyproject.toml` `[project.optional-dependencies].dev` |
-| None configured | No linter or formatter configured | Scan output: "No linting or formatting config files found" |
+| uv | Environment, lockfile, running tools (`uv run`) | `uv.lock` |
+| pytest 9.1.1 | Dev-only test runner for `tests/` (deterministic baseline suite) | `pyproject.toml` `[dependency-groups].dev` |
+| ruff 0.15.18 | Lint: defaults + import sorting (`I`), target py313; same config in all NBA repos | `pyproject.toml` `[tool.ruff]` |
+| GitHub Actions | `ci.yml`: `uv sync --locked`, shared-file check, ruff, pytest on 3.13 and 3.14 | `.github/workflows/ci.yml` |
 
 ### 4) Key Commands
 
 ```bash
-# Install (core CLI only)
-pip install -e .
-
-# Install with dev/test dependencies
-pip install -e .[dev]
+# Install core + dev tools into .venv
+uv sync
 
 # Install with GUI dependencies (requires a display; will fail in headless environments)
-pip install -e .[gui]
+uv sync --extra gui
 
 # Run full pipeline (CLI)
 python scripts/run_optimizer.py -n 2500 -r 0.25
@@ -51,10 +50,9 @@ python scripts/run_optimizer_gui.py
 # Run late swap
 python scripts/run_optimizer.py --late_swap
 
-# Run the test suite
-python -m pytest -q
-
-# No build or lint commands configured
+# Run the test suite and the linter
+uv run pytest -q
+uv run ruff check .
 ```
 
 ### 5) Environment and Config
@@ -66,6 +64,6 @@ python -m pytest -q
 
 ### 6) Evidence
 
-- `requirements.txt`
+- `pyproject.toml`, `uv.lock`, `.python-version`
 - `.env.example`
 - `src/nba_optimizer/config.py`
