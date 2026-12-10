@@ -101,6 +101,9 @@ jobs:
           fetch-depth: 1
           # Comment events default to main; check out the PR so uv sync uses its lock.
           ref: refs/pull/${{ github.event.issue.number }}/head
+          # uv sync builds the PR's code: don't leave the write token in .git/config for it.
+          # claude-code-action authenticates on its own.
+          persist-credentials: false
 
       - name: Install uv
         # Same exact pin as ci.yml. Python 3.14 matches `.python-version` and Jonny's PC.
@@ -172,6 +175,9 @@ jobs:
           fetch-depth: 1
           # Comment events default to main; check out the PR so uv sync uses its lock.
           ref: refs/pull/${{ github.event.issue.number }}/head
+          # uv sync builds the PR's code: don't leave the write token in .git/config for it.
+          # claude-code-action authenticates on its own.
+          persist-credentials: false
 
       - name: Install uv
         # Same exact pin as ci.yml. Python 3.14 matches `.python-version` and Jonny's PC.
@@ -201,7 +207,8 @@ jobs:
             question, answer it; if it asks for a check or analysis, do it. The repo's rules are in `CLAUDE.md`.
             You can run `uv run ruff check .` and `uv run pytest -q`; quote their output if you use them.
             This job's checkout has the default branch's `.claude/`, so on a PR that changes `.claude/` files,
-            `tests/test_check_shared.py` failures are expected here; CI is the authority for those.
+            failures in `tests/test_check_shared.py` (and in `.claude/check_shared.py`) are expected here:
+            don't report them; CI is the authority.
 
           claude_args: |
             --model sonnet
