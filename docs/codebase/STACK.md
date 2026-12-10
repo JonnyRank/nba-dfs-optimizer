@@ -38,9 +38,6 @@
 # Install core + dev tools into .venv (plus the GUI on Windows: default `gui` group, win32-only markers)
 uv sync
 
-# The `gui` extra is kept too (same pins)
-uv sync --extra gui
-
 # Run full pipeline (CLI)
 python scripts/run_optimizer.py -n 2500 -r 0.25
 

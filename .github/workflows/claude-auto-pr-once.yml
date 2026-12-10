@@ -63,7 +63,9 @@ jobs:
                and its sections. Check the change against what the body says the spec requires; flag anything
                missing, anything outside the stated scope, and any deviation the body doesn't explain.
             3. Run `uv run ruff check .` and `uv run pytest -q`. Quote the last lines of each (the ruff summary
-               and the pytest pass/fail line) in your review.
+               and the pytest pass/fail line) in your review. This job's checkout has the default branch's
+               `.claude/`, so when the PR changes `.claude/` files, failures in `tests/test_check_shared.py`
+               (and in `.claude/check_shared.py`) are expected here: don't report them; CI is the authority.
             4. Look for real problems: wrong behavior, broken edge cases, changes to default behavior that the
                spec doesn't call for, data files or secrets committed, a shared file (listed in
                `.shared-manifest.json`) edited by hand, and tests that don't test what they claim. Skip style
@@ -131,7 +133,9 @@ jobs:
                and its sections. Check the change against what the body says the spec requires; flag anything
                missing, anything outside the stated scope, and any deviation the body doesn't explain.
             3. Run `uv run ruff check .` and `uv run pytest -q`. Quote the last lines of each (the ruff summary
-               and the pytest pass/fail line) in your review.
+               and the pytest pass/fail line) in your review. This job's checkout has the default branch's
+               `.claude/`, so when the PR changes `.claude/` files, failures in `tests/test_check_shared.py`
+               (and in `.claude/check_shared.py`) are expected here: don't report them; CI is the authority.
             4. Look for real problems: wrong behavior, broken edge cases, changes to default behavior that the
                spec doesn't call for, data files or secrets committed, a shared file (listed in
                `.shared-manifest.json`) edited by hand, and tests that don't test what they claim. Skip style
@@ -196,6 +200,8 @@ jobs:
             Respond to just the request in the comment above, in one top-level PR comment. If it asks a
             question, answer it; if it asks for a check or analysis, do it. The repo's rules are in `CLAUDE.md`.
             You can run `uv run ruff check .` and `uv run pytest -q`; quote their output if you use them.
+            This job's checkout has the default branch's `.claude/`, so on a PR that changes `.claude/` files,
+            `tests/test_check_shared.py` failures are expected here; CI is the authority for those.
 
           claude_args: |
             --model sonnet
