@@ -20,6 +20,7 @@ dependencies = [
 gui = [
     "Gooey==1.0.8.1",
     "wxPython==4.2.5",
+    "six==1.17.0",  # Gooey imports six without declaring it
 ]
 
 [project.scripts]
@@ -41,6 +42,7 @@ dev = [
 gui = [
     "Gooey==1.0.8.1; sys_platform == 'win32'",
     "wxPython==4.2.5; sys_platform == 'win32'",
+    "six==1.17.0; sys_platform == 'win32'",  # Gooey imports six without declaring it
 ]
 
 [tool.uv]
