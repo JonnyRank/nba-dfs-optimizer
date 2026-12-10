@@ -15,6 +15,8 @@ metadata:
 argument-hint: 'Optional: specific area to focus on, e.g. "architecture only", "testing and concerns"'
 ---
 
+<!-- Managed by nba-dfs-devkit — edit there, then run sync.py -->
+
 # Acquire Codebase Knowledge
 
 Produces seven populated documents in `docs/codebase/` covering everything needed to work effectively on the project. Only document what is verifiable from files or terminal output — never infer or assume.

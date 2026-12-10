@@ -21,3 +21,10 @@ run_optimizer_pysimplegui.py
 specs/
 
 .claude/worktrees*
+
+# >>> shared
+# Managed by nba-dfs-devkit — edit there, then run sync.py
+.venv/
+venv/
+data/
+# <<< shared
