@@ -1,5 +1,5 @@
 {
-  "devkit_commit": "b0e4ba5f540697d2e46fcadb643c2a76e81ea6fa",
+  "devkit_commit": "41e0543883225c560d97828298ce0843199db6c2",
   "files": {
     ".claude/WORKFLOW.md": "783c75fc9f31ba662dae19c0cdb736639ffc206bd0fc035ee06c5cdefc95f694",
     ".claude/check_shared.py": "02480881e459896abe99e846b4523102bb634c7d8db976634f0e9349ca6fe419",
@@ -26,8 +26,8 @@
     ".claude/skills/jship/SKILL.md": "cf87ceed61bb541e5a33892143580eaf5e1b747560ed80d984fe1071d7c65a61",
     ".gitattributes": "8a181eed5d33a21eeb04a6df1381d12c8b47453f88769d4d93058af013482896",
     ".github/pull_request_template.md": "d0ebed5ba1fc7f87e68e01bb59dffa9b6dc50dcd003933fa4aaf830acfd9697d",
-    ".github/workflows/ci.yml": "62ff8d185ee93ae3d06001984f20972c3aa461602aff757868f4cee7e59dc9a9",
-    ".github/workflows/claude-auto-pr-once.yml": "ccbe5274cd419085dfaa279502555a2181e3f397f0d563155adbe94d16627f4d",
+    ".github/workflows/ci.yml": "95b2a0d7f1a540836c46b58bef4ba2c5d51a2caa1b3fb576622a4243595379a9",
+    ".github/workflows/claude-auto-pr-once.yml": "9f2c634af6e5279026c8c3f656413b46211f82e14b5619c5484f026e0e464306",
     ".gitignore": "79829e489b3a6d306c44385557f58f70b5354f2c8a863b1b82f522d3bf07b209",
     ".worktreeinclude": "9739f797b0ea79ef4d1420e9b61d2c88d84d78b103da75e13f1ebb275cd3f753"
   }
