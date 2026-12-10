@@ -237,7 +237,7 @@ def test_override_carry_rule(night, capsys):
 
     with_52 = pd.read_csv(os.path.join(night.slate_dir, record["ranked_file"]))
     tatum = f"Jayson Tatum ({JAYSON_TATUM})"
-    key = lambda df: {tuple(sorted(r[list(ROSTER_SLOTS)])): r["Total_Projection"] for _, r in df.iterrows()}
+    key = lambda df: {tuple(sorted(r[list(ROSTER_SLOTS)])): r["Total_Projection"] for _, r in df.iterrows()}  # noqa: E731
     before, after = key(with_55), key(with_52)
     diffs = {round(before[k] - after[k], 6) for k in before if tatum in k}
     assert diffs == {3.0}

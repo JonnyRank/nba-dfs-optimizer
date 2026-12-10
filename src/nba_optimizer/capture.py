@@ -299,7 +299,7 @@ def scan(
             f.lock = ctx.lock_of(mtime)
             found.append(f)
 
-    in_slate = lambda f: os.path.normcase(os.path.dirname(os.path.abspath(f.path))) == slate_norm
+    in_slate = lambda f: os.path.normcase(os.path.dirname(os.path.abspath(f.path))) == slate_norm  # noqa: E731
     by_content: Dict[tuple, List[FoundFile]] = {}
     for f in found:
         by_content.setdefault((f.sha256, f.lock), []).append(f)
@@ -633,7 +633,7 @@ def finalize(
         pinned = [es for es in cands if es["entry_set_id"] == pin_id]
         chosen, kind = None, None
         if final is not None:
-            fits = lambda es: _verified(_lineups(es), final, k, ctx) == len(ctx.entry_ids)
+            fits = lambda es: _verified(_lineups(es), final, k, ctx) == len(ctx.entry_ids)  # noqa: E731
             if pinned:
                 chosen = pinned[0] if fits(pinned[0]) else None
             else:
