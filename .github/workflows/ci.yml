@@ -9,8 +9,7 @@ on:
     branches: [main]
   pull_request:
 
-# Some optimizer tests read times as local wall-clock, written for Jonny's
-# home timezone. Pin it so they don't depend on the runner (UTC).
+# Some tests read times as local wall-clock, written for Jonny's home timezone (America/Chicago). Pin it so they don't depend on the runner (UTC).
 env:
   TZ: America/Chicago
 

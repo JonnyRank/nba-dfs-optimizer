@@ -1,4 +1,5 @@
-"""`.claude/check_shared.py` passes on the repo as synced and fails on a hand edit (R-1 §3.1, §7)."""
+"""`.claude/check_shared.py` passes on the repo as synced and fails on a hand edit (R-1 §3.1, §7),
+on a hook not at git mode 100755, and on a malformed manifest (R-2 §3.2, §3.4)."""
 
 import json
 import shutil
@@ -8,6 +9,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CHECKER = REPO / ".claude" / "check_shared.py"
+HOOK = ".claude/hooks/session-start.sh"
 
 
 def _copy_shared(dest: Path) -> dict:
@@ -24,6 +26,18 @@ def _check(root: Path) -> subprocess.CompletedProcess:
     return subprocess.run(
         [sys.executable, str(CHECKER), "--root", str(root)], capture_output=True, text=True
     )
+
+
+def _git(root: Path, *args: str) -> None:
+    subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+
+
+def _git_repo(root: Path, *, add_hooks: bool = True) -> None:
+    """`git init` root and stage the shared files (the hooks only if add_hooks)."""
+    _git(root, "init", "-q")
+    _git(root, "add", "-A")
+    if not add_hooks:
+        _git(root, "rm", "-q", "--cached", "-r", ".claude/hooks")
 
 
 def test_repo_as_synced_passes():
@@ -81,3 +95,52 @@ def test_gitignore_without_shared_block_fails(tmp_path):
     result = _check(tmp_path)
     assert result.returncode == 1
     assert "shared block missing from .gitignore" in result.stdout
+
+
+def test_hook_mode_100644_fails(tmp_path):
+    _copy_shared(tmp_path)
+    _git_repo(tmp_path)
+    _git(tmp_path, "update-index", "--chmod=+x", ".claude/hooks/pr-review-posture.sh")
+    _git(tmp_path, "update-index", "--chmod=-x", HOOK)
+    result = _check(tmp_path)
+    assert result.returncode == 1
+    assert f"shared hook not executable in git: {HOOK}" in result.stdout
+
+
+def test_hook_mode_100755_passes(tmp_path):
+    _copy_shared(tmp_path)
+    _git_repo(tmp_path)
+    _git(tmp_path, "update-index", "--chmod=+x", ".claude/hooks/pr-review-posture.sh", HOOK)
+    result = _check(tmp_path)
+    assert result.returncode == 0, result.stdout
+    assert "hook modes not checked" not in result.stdout
+
+
+def test_untracked_hook_fails(tmp_path):
+    _copy_shared(tmp_path)
+    _git_repo(tmp_path, add_hooks=False)
+    result = _check(tmp_path)
+    assert result.returncode == 1
+    assert "shared hook not tracked by git" in result.stdout
+
+
+def test_not_a_git_tree_skips_mode_check(tmp_path):
+    _copy_shared(tmp_path)
+    result = _check(tmp_path)
+    assert result.returncode == 0, result.stdout
+    assert "hook modes not checked" in result.stdout
+
+
+def test_malformed_manifest_is_one_line(tmp_path):
+    _copy_shared(tmp_path)
+    (tmp_path / ".shared-manifest.json").write_text("{", encoding="utf-8")
+    result = _check(tmp_path)
+    assert result.returncode == 1
+    assert ".shared-manifest.json unreadable" in result.stdout
+    assert len(result.stdout.strip().splitlines()) == 1
+    assert "Traceback" not in result.stderr
+
+
+def test_worktreeinclude_lists_local_settings():
+    lines = (REPO / ".worktreeinclude").read_text(encoding="utf-8").splitlines()
+    assert ".claude/settings.local.json" in lines

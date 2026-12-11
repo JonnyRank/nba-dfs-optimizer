@@ -1,8 +1,8 @@
 {
-  "devkit_commit": "859e91e6ecbc0e89358ec1be6f580e8a5d0f0ddd",
+  "devkit_commit": "10f706ad9dd14a037ca0234fae55faaffc5647f0",
   "files": {
-    ".claude/WORKFLOW.md": "783c75fc9f31ba662dae19c0cdb736639ffc206bd0fc035ee06c5cdefc95f694",
-    ".claude/check_shared.py": "e055acca43b732e8ec71cbc4a1ff2077711ff0a9ff1d2099696a45ab51243bb6",
+    ".claude/WORKFLOW.md": "4ae3399306e0493bed65bed6bc081e8b6f2fcf3ab66a409e87a3e62f764adb85",
+    ".claude/check_shared.py": "89afc4eb25c0436115d98bf1ea3bd17d477950521b53a5992db9effc694d8a5d",
     ".claude/hooks/pr-review-posture.sh": "d98e24f30b49d28e65e4cdc645ea9f19505f8679415d2446bd5aecb51966bcfb",
     ".claude/hooks/session-start.sh": "2858039275e4de19c18b511421ca0b65afc1e3fd217937b42b4e0ed74a89027c",
     ".claude/settings.json": "01b20594bb3e4da08ef7ec6c1f6e22c8c7f50ecf0e9f92aa5e9e75b16dc4981e",
@@ -23,12 +23,12 @@
     ".claude/skills/improve/references/audit-playbook.md": "2aed353ab8550c19c9953b498b301960f3c2bbdf2f749635a3b1b7e2d88626e0",
     ".claude/skills/improve/references/closing-the-loop.md": "a9118736207b03798cfd5f9f50cbfef7d12a046d6852659e35cafa8a4fa7d06e",
     ".claude/skills/improve/references/plan-template.md": "7be76dd3c29442288fa7cee4432fc6e95c2fdbf748c9b356344bf647c5f8722e",
-    ".claude/skills/jship/SKILL.md": "cf87ceed61bb541e5a33892143580eaf5e1b747560ed80d984fe1071d7c65a61",
+    ".claude/skills/jship/SKILL.md": "65f0c9e8fd038d48c15b72a186df1d734a0ac1d72f06089657d6173b2321ef86",
     ".gitattributes": "8a181eed5d33a21eeb04a6df1381d12c8b47453f88769d4d93058af013482896",
     ".github/pull_request_template.md": "d0ebed5ba1fc7f87e68e01bb59dffa9b6dc50dcd003933fa4aaf830acfd9697d",
-    ".github/workflows/ci.yml": "95b2a0d7f1a540836c46b58bef4ba2c5d51a2caa1b3fb576622a4243595379a9",
-    ".github/workflows/claude-auto-pr-once.yml": "8a3fd3a7811725291f39b8f02514cf5ce02e051393e7379948455898fda30572",
+    ".github/workflows/ci.yml": "7b9c2524898f82a87a757c6425a7bdf58c6519e6a6990c3dea56d3b26129a2e1",
+    ".github/workflows/claude-auto-pr-once.yml": "59ba935e1b2e06c5d6b19753604a2c6c4bfe57972dcf491d50736be2520d959b",
     ".gitignore": "79829e489b3a6d306c44385557f58f70b5354f2c8a863b1b82f522d3bf07b209",
-    ".worktreeinclude": "9739f797b0ea79ef4d1420e9b61d2c88d84d78b103da75e13f1ebb275cd3f753"
+    ".worktreeinclude": "44ffbe88a803ddd84f0ac3261f60d158c34f4290800adacca49e73e716d2fea3"
   }
 }
