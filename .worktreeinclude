@@ -7,3 +7,4 @@ data/
 *.db
 client_secrets.json
 token.json
+.claude/settings.local.json

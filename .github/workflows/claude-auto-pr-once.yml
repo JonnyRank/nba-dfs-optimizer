@@ -13,8 +13,7 @@ on:
   issue_comment:
     types: [created]
 
-# Some optimizer tests read times as local wall-clock, written for Jonny's
-# home timezone. Pin it so they don't depend on the runner (UTC).
+# Some tests read times as local wall-clock, written for Jonny's home timezone (America/Chicago). Pin it so they don't depend on the runner (UTC).
 env:
   TZ: America/Chicago
 
@@ -86,7 +85,7 @@ jobs:
       github.event.issue.pull_request != null &&
       github.event.comment.user.login == github.repository_owner
     concurrency:
-      group: claude-respond-${{ github.event.issue.number }}
+      group: claude-full-review-${{ github.event.issue.number }}
       cancel-in-progress: true
     runs-on: ubuntu-latest
     permissions:

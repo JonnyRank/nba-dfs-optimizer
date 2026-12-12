@@ -1,7 +1,7 @@
 <!-- Managed by nba-dfs-devkit — edit there, then run sync.py -->
 # Working agreement (all NBA DFS repos)
 
-Every change is implemented from a LOCKED spec and goes through one routine. `/jship <spec>` runs it from one command; "follow our normal workflow" means the same thing. Don't use the built-in `/ship` or `/steward` in these repos.
+Every change is implemented from a LOCKED spec and goes through one routine. `/jship <spec>` runs it from one command; "follow our normal workflow" means the same thing. Don't use the built-in `/ship` or `/steward` in these repos. From a session started in `Dev`, `/jship` runs this routine in each repo the spec names, one at a time.
 
 ## Routine
 

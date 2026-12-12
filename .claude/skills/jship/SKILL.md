@@ -1,6 +1,6 @@
 ---
 name: jship
-description: Run the NBA DFS repos' working routine (.claude/WORKFLOW.md) for one LOCKED spec — branch, implement, commit, PR, watch CI and the reviewer to GO, merge on Jonny's word, clean up.
+description: Run the NBA DFS repos' working routine (.claude/WORKFLOW.md) for one LOCKED spec, in each repo it names — branch, implement, commit, PR, watch CI and the reviewer to GO, merge on Jonny's word, clean up.
 argument-hint: '<spec ID like O-16, or a path to the spec> — omit on a feature branch to resume'
 disable-model-invocation: true
 ---
@@ -19,6 +19,16 @@ Run the routine in `.claude/WORKFLOW.md` for one spec, end to end. There is no p
 
 Check the spec's Status says LOCKED. If it doesn't, stop and say so.
 
+## 1a. Started outside a repo (cross-repo mode)
+
+When the session's folder isn't a git work tree (`git rev-parse --is-inside-work-tree` fails), as in a local session started in `C:\Users\jrank\Dev`:
+
+- Read the spec's `Repo`/`Repos` field. Each repo is the folder of that name under `C:\Users\jrank\Dev`. Run every `git`, `uv` and `gh` command in that repo's folder (`git -C <repo>`, `uv --project <repo>`, `gh … --repo JonnyRank/<repo>` or from that folder), never in `Dev`.
+- **One repo named:** run §2 in that repo.
+- **Several named:** run §2 once per repo, in the order the spec's rollout gives (else the order the field lists them). Each repo gets its own branch and PR, and is merged on Jonny's word before the next one starts.
+- **A repo the spec commits to directly** (like `nba-dfs-devkit`, R-1 §3.17): commit on `main` and push, with no branch or PR. Run its own checks before committing.
+- Cloud sessions keep the single-repo routine; this mode is local only.
+
 ## 2. Run the routine
 
 1. **Start.** `git switch main`, `git pull`, `git switch -c <type>/<ID>-<slug>`. Refuse to start if the tree is dirty; say what's uncommitted.
@@ -31,7 +41,7 @@ Check the spec's Status says LOCKED. If it doesn't, stop and say so.
 
 ## 3. Resume (no argument)
 
-On `main` with no argument: ask which spec. On a feature branch, find the stage and report it in one line before continuing:
+On `main` with no argument: ask which spec. On a feature branch, find the stage and report it in one line before continuing. Outside a repo (§1a): ask which spec, then report each repo it names in one line, `<repo>: <stage>`, using the table below in that repo (`Not started`, `Committed to main` for a direct-commit repo, or `Done` after cleanup), and continue with the first one that isn't done:
 
 | What you find | Stage | Next |
 |---|---|---|
