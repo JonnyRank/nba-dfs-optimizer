@@ -1,5 +1,7 @@
 """`.claude/check_shared.py` passes on the repo as synced and fails on a hand edit (R-1 §3.1, §7),
-on a hook not at git mode 100755, and on a malformed manifest (R-2 §3.2, §3.4)."""
+on a hook not at git mode 100755, and on a malformed manifest (R-2 §3.2, §3.4). The shared
+settings allow merges without a prompt but deny auto/admin merges, and the workflow skills are
+user-invoked only (R-3 §3.10)."""
 
 import json
 import shutil
@@ -144,3 +146,34 @@ def test_malformed_manifest_is_one_line(tmp_path):
 def test_worktreeinclude_lists_local_settings():
     lines = (REPO / ".worktreeinclude").read_text(encoding="utf-8").splitlines()
     assert ".claude/settings.local.json" in lines
+
+
+MERGE_DENY = [
+    "Bash(gh pr merge *--auto*)",
+    "Bash(gh pr merge *--admin*)",
+    "Bash(gh api graphql*enablePullRequestAutoMerge*)",
+    "PowerShell(gh pr merge *--auto*)",
+    "PowerShell(gh pr merge *--admin*)",
+    "PowerShell(gh api graphql*enablePullRequestAutoMerge*)",
+]
+
+
+def test_merge_allowed_without_prompt_but_never_auto():
+    settings = json.loads((REPO / ".claude/settings.json").read_text(encoding="utf-8"))
+    permissions = settings["permissions"]
+    assert "ask" not in permissions
+    assert "Bash(gh pr merge *)" in permissions["allow"]
+    assert "PowerShell(gh pr merge *)" in permissions["allow"]
+    assert permissions["deny"] == MERGE_DENY
+
+
+def _front_matter(path: Path) -> list[str]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert lines[0] == "---", path
+    return lines[1 : lines.index("---", 1)]
+
+
+def test_workflow_skills_are_user_invoked_only():
+    for skill in ("jship", "jspec"):
+        front_matter = _front_matter(REPO / ".claude/skills" / skill / "SKILL.md")
+        assert "disable-model-invocation: true" in front_matter, skill

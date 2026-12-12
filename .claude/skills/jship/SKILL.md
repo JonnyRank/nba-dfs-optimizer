@@ -26,7 +26,7 @@ When the session's folder isn't a git work tree (`git rev-parse --is-inside-work
 - Read the spec's `Repo`/`Repos` field. Each repo is the folder of that name under `C:\Users\jrank\Dev`. Run every `git`, `uv` and `gh` command in that repo's folder (`git -C <repo>`, `uv --project <repo>`, `gh … --repo JonnyRank/<repo>` or from that folder), never in `Dev`.
 - **One repo named:** run §2 in that repo.
 - **Several named:** run §2 once per repo, in the order the spec's rollout gives (else the order the field lists them). Each repo gets its own branch and PR, and is merged on Jonny's word before the next one starts.
-- **A repo the spec commits to directly** (like `nba-dfs-devkit`, R-1 §3.17): commit on `main` and push, with no branch or PR. Run its own checks before committing.
+- **A repo the spec commits to directly** (like `nba-dfs-devkit`, R-1 §3.17): commit on `main` and push, with no branch or PR. Run its own checks before committing, and put the status change (if the repo has a `plans/README.md`) in that commit.
 - Cloud sessions keep the single-repo routine; this mode is local only.
 
 ## 2. Run the routine
@@ -34,10 +34,10 @@ When the session's folder isn't a git work tree (`git rev-parse --is-inside-work
 1. **Start.** `git switch main`, `git pull`, `git switch -c <type>/<ID>-<slug>`. Refuse to start if the tree is dirty; say what's uncommitted.
 2. **Implement.** Read the spec (Revisions row included) and the files its §2 lists, nothing else unless the spec sends you there. §3 and §5 are binding. When something isn't covered, stop and ask. Order: schema/DDL → core function with tests → wiring/CLI → smoke run.
 3. **Commit.** Before each commit: `uv run ruff check .` and `uv run pytest -q`, both clean. Conventional message tagged with the ID.
-4. **PR.** `git push -u origin <branch>`, then open the PR from `.github/pull_request_template.md` with the evidence filled in (pytest/ruff output, every §7 line and how it's met). Use `gh pr create` locally; in the cloud use the REST route in §4.
+4. **PR.** `git push -u origin <branch>`, then open the PR from `.github/pull_request_template.md` with the evidence filled in (pytest/ruff output, every §7 line and how it's met). Use `gh pr create` locally; in the cloud use the REST route in §4. Then, before watching, commit the status per the spec's §10 as `docs(<ID>): status` and push it: the `plans/README.md` row reads `DONE ✓ (PR #<n>)`, or `IN PROGRESS (PR #<n>)` if §10 says a later PR in this repo finishes the spec; update `CLAUDE.md` Status only if §10 says so. The status lands with the merge, so nothing is committed after it.
 5. **Watch** (§4) until CI passes and the reviewer's comment ends in **GO**. Fix findings with new commits (never force-push a reviewed branch), then watch again. If you disagree with a finding, say why in a PR comment instead of changing code.
-6. **Ask to merge.** Summarise: CI state, the reviewer's verdict, each §7 line with its evidence, and any deviations. Then wait. Merge only after Jonny says "merge" in this session. Never enable auto-merge. Merge commands prompt for permission; that's expected.
-7. **After merge.** `git switch main`, `git pull`, `git branch -d <branch>` (GitHub deletes the remote branch). Update Status in `CLAUDE.md` and `plans/README.md` per the spec's §10, and commit that as `docs(<ID>): status`. Stop watching the PR (cloud: unsubscribe). Finish with a short summary: what was built, what deviated and why, and anything noticed for a future spec (don't fix it now).
+6. **Ask to merge.** Summarise: CI state, the reviewer's verdict, each §7 line with its evidence, and any deviations. Then wait. Merge only when Jonny approves this PR's merge in a message sent after that summary. The approval can share the message with other instructions ("merge, then start bigdataball"): merge first, then do the rest. "Looks good", a question, or an approval sent before the summary isn't approval; if you're unsure, ask. Pass the PR number to the merge command. Merge commands run without a permission prompt; settings deny `--auto` and `--admin`, and never enable auto-merge another way.
+7. **After merge.** `git switch main`, `git pull`, `git branch -d <branch>` (GitHub deletes the remote branch). Don't commit to `main`: the status landed with the merge. Stop watching the PR (cloud: unsubscribe). Finish with a short summary: what was built, what deviated and why, and anything noticed for a future spec (don't fix it now).
 
 ## 3. Resume (no argument)
 
@@ -47,6 +47,7 @@ On `main` with no argument: ask which spec. On a feature branch, find the stage 
 |---|---|---|
 | Uncommitted changes, or commits not pushed | Implement / Commit | finish, test, commit, push |
 | Pushed, no PR (`gh pr list --head <branch>`) | PR | open it |
+| PR open, no `docs(<ID>): status` commit on the branch | Status | commit and push it (step 4) |
 | PR open, CI running or reviewer pending | Watch | keep watching |
 | PR open with failing CI or NO-GO findings | Fix | address them |
 | PR open, CI green, review GO | Merge | ask Jonny |

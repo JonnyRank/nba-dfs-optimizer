@@ -9,13 +9,19 @@
       "mcp__claude-code-remote__unsubscribe_pr_activity",
       "mcp__Claude_Code_Remote__send_later",
       "mcp__Claude_Code_Remote__delete_trigger",
-      "mcp__Claude_Code_Remote__unsubscribe_pr_activity"
-    ],
-    "ask": [
+      "mcp__Claude_Code_Remote__unsubscribe_pr_activity",
       "Bash(gh pr merge *)",
       "Bash(gh api *pulls/*/merge*)",
       "PowerShell(gh pr merge *)",
       "PowerShell(gh api *pulls/*/merge*)"
+    ],
+    "deny": [
+      "Bash(gh pr merge *--auto*)",
+      "Bash(gh pr merge *--admin*)",
+      "Bash(gh api graphql*enablePullRequestAutoMerge*)",
+      "PowerShell(gh pr merge *--auto*)",
+      "PowerShell(gh pr merge *--admin*)",
+      "PowerShell(gh api graphql*enablePullRequestAutoMerge*)"
     ]
   },
   "skillOverrides": {
