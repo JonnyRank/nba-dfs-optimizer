@@ -48,4 +48,4 @@ Hints, pointers to reusable code, known hazards (schema drift, ID types, paralle
 Must be empty before Status → LOCKED. If it isn't empty, the spec goes back to Jonny.
 
 ## 10. Status handoff
-The status jship commits in the PR right after opening it: the `plans/README.md` row (`<ID> | <short title> | DONE ✓ (PR #n)`), and a `CLAUDE.md` Status line only if something else is still in flight. If the spec takes several PRs in one repo, say which one is last; the earlier ones write `IN PROGRESS (PR #n)`.
+The status jship commits in the PR once the review says GO: the `plans/README.md` row (`<ID> | <short title> | DONE ✓ (PR #n)`), and a `CLAUDE.md` Status line only if something else is still in flight. If the spec takes several PRs in one repo, say which one is last; the earlier ones write `IN PROGRESS (PR #n)`.

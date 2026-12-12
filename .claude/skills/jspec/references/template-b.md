@@ -44,4 +44,4 @@ Primary metric (one). Secondary diagnostics. All lineup-level metrics are define
 Must be empty before LOCKED.
 
 ## 10. Status handoff
-The status jship commits in the PR right after opening it: the `plans/README.md` row (`<ID> | <short title> | DONE ✓ (PR #n)`). If the investigation takes several PRs, say which one is last; the earlier ones write `IN PROGRESS (PR #n)`.
+The status jship commits in the PR once the review says GO: the `plans/README.md` row (`<ID> | <short title> | DONE ✓ (PR #n)`). If the investigation takes several PRs, say which one is last; the earlier ones write `IN PROGRESS (PR #n)`.

@@ -34,8 +34,8 @@ When the session's folder isn't a git work tree (`git rev-parse --is-inside-work
 1. **Start.** `git switch main`, `git pull`, `git switch -c <type>/<ID>-<slug>`. Refuse to start if the tree is dirty; say what's uncommitted.
 2. **Implement.** Read the spec (Revisions row included) and the files its §2 lists, nothing else unless the spec sends you there. §3 and §5 are binding. When something isn't covered, stop and ask. Order: schema/DDL → core function with tests → wiring/CLI → smoke run.
 3. **Commit.** Before each commit: `uv run ruff check .` and `uv run pytest -q`, both clean. Conventional message tagged with the ID.
-4. **PR.** `git push -u origin <branch>`, then open the PR from `.github/pull_request_template.md` with the evidence filled in (pytest/ruff output, every §7 line and how it's met). Use `gh pr create` locally; in the cloud use the REST route in §4. Then, before watching, commit the status per the spec's §10 as `docs(<ID>): status` and push it: the `plans/README.md` row reads `DONE ✓ (PR #<n>)`, or `IN PROGRESS (PR #<n>)` if §10 says a later PR in this repo finishes the spec; update `CLAUDE.md` Status only if §10 says so. The status lands with the merge, so nothing is committed after it.
-5. **Watch** (§4) until CI passes and the reviewer's comment ends in **GO**. Fix findings with new commits (never force-push a reviewed branch), then watch again. If you disagree with a finding, say why in a PR comment instead of changing code.
+4. **PR.** `git push -u origin <branch>`, then open the PR from `.github/pull_request_template.md` with the evidence filled in (pytest/ruff output, every §7 line and how it's met). Use `gh pr create` locally; in the cloud use the REST route in §4. Push nothing more until the reviewer has started: a push before then makes it stop without reviewing.
+5. **Watch** (§4) until CI passes and the reviewer's comment ends in **GO**. Fix findings with new commits (never force-push a reviewed branch), then watch again. If you disagree with a finding, say why in a PR comment instead of changing code. Once the review says GO, commit the status per the spec's §10 as `docs(<ID>): status` and push it: the `plans/README.md` row reads `DONE ✓ (PR #<n>)`, or `IN PROGRESS (PR #<n>)` if §10 says a later PR in this repo finishes the spec; update `CLAUDE.md` Status only if §10 says so. Wait for CI on it. The reviewer doesn't re-run on it, and its GO stands. The status lands with the merge, so nothing is committed after it.
 6. **Ask to merge.** Summarise: CI state, the reviewer's verdict, each §7 line with its evidence, and any deviations. Then wait. Merge only when Jonny approves this PR's merge in a message sent after that summary. The approval can share the message with other instructions ("merge, then start bigdataball"): merge first, then do the rest. "Looks good", a question, or an approval sent before the summary isn't approval; if you're unsure, ask. Pass the PR number to the merge command. Merge commands run without a permission prompt; settings deny `--auto` and `--admin`, and never enable auto-merge another way.
 7. **After merge.** `git switch main`, `git pull`, `git branch -d <branch>` (GitHub deletes the remote branch). Don't commit to `main`: the status landed with the merge. Stop watching the PR (cloud: unsubscribe). Finish with a short summary: what was built, what deviated and why, and anything noticed for a future spec (don't fix it now).
 
@@ -47,9 +47,9 @@ On `main` with no argument: ask which spec. On a feature branch, find the stage 
 |---|---|---|
 | Uncommitted changes, or commits not pushed | Implement / Commit | finish, test, commit, push |
 | Pushed, no PR (`gh pr list --head <branch>`) | PR | open it |
-| PR open, no `docs(<ID>): status` commit on the branch | Status | commit and push it (step 4) |
 | PR open, CI running or reviewer pending | Watch | keep watching |
 | PR open with failing CI or NO-GO findings | Fix | address them |
+| PR open, CI green, review GO, no `docs(<ID>): status` commit on the branch | Status | commit and push it (step 5) |
 | PR open, CI green, review GO | Merge | ask Jonny |
 | PR merged | After merge | clean up |
 
@@ -63,4 +63,4 @@ Read the spec ID from the branch name.
   - create PR: `gh api repos/{owner}/{repo}/pulls -f title=... -f head=... -f base=main -f body=...`
 - **Local (Windows):** poll the same REST endpoints every 30 s for up to 20 minutes after each push, then stop and report. Nothing runs between Jonny's messages: later GitHub activity needs "check the PR" or `/jship`.
 - A comment like `@claude full review` is a trigger for the reviewer GitHub Action, not a task for this session. Wait for the reviewer's comment.
-- **The reviewer verdict** is the last GO / NO-GO in the Claude reviewer's comment on the newest commit.
+- **The reviewer verdict** is the last GO / NO-GO in the Claude reviewer's comment on the newest commit before the `docs(<ID>): status` commit.
