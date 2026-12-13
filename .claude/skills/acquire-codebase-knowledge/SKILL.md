@@ -142,7 +142,7 @@ Validation pass criteria:
 
 ## Enhanced Scan Output Sections
 
-The `scan.py` script now produce the following sections in addition to the original output:
+`scan.py` output includes these sections:
 
 - **CODE METRICS** — Total files, lines of code by language, largest files (complexity signals)
 - **CI/CD PIPELINES** — Detected GitHub Actions, GitLab CI, Jenkins, CircleCI, etc.

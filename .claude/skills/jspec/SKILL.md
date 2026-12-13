@@ -26,7 +26,7 @@ Read what the decisions need, no more: the repo's `CLAUDE.md`; `docs/codebase/AR
 
 ## 3. Ask before writing
 
-In 10 bullets or fewer: what you believe the item requires, the template and ID, and every decision still open, each with your recommended answer and its tradeoff. Flag any place where the roadmap or Jonny's idea conflicts with the code. Then stop and wait for his answers. If they open new decisions, ask again.
+As a short bullet list Jonny can scan: what you believe the item requires, the template and ID, and every decision still open, one bullet each, with your recommended answer and its tradeoff. Flag any place where the roadmap or Jonny's idea conflicts with the code. Then stop and wait for his answers. If they open new decisions, ask again.
 
 ## 4. Write the DRAFT
 
@@ -46,7 +46,7 @@ Where it goes:
 - **Cloud Claude Code** (`CLAUDE_CODE_REMOTE=true`): `Dev\specs` isn't reachable. Send the spec as a file and say it needs saving there.
 - **The claude.ai Project:** write it to the Project as `claude/<ID>-<slug>-spec.md`. Jonny copies it to `Dev\specs` once it's locked.
 
-Then summarise in 5 lines or fewer: the §9 questions, and the §3 decisions Jonny is most likely to disagree with.
+Then summarise briefly: the §9 questions, and the §3 decisions Jonny is most likely to disagree with.
 
 ## 5. Revise and lock
 
